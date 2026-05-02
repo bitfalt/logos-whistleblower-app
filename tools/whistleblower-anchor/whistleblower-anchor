@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+import argparse,json,pathlib,subprocess,os,tempfile,sys
+def load(q):
+ p=pathlib.Path(q).expanduser(); d={}
+ if p.exists():
+  for line in p.read_text().splitlines():
+   if line.strip():
+    r=json.loads(line); c=r.get('cid'); h=r.get('metadata_hash')
+    if c and h: d[c]=r
+ return list(d.values())
+def main():
+ ap=argparse.ArgumentParser(); sub=ap.add_subparsers(required=True)
+ p=sub.add_parser('list'); p.add_argument('--queue',required=True); p.set_defaults(cmd='list')
+ p=sub.add_parser('prepare-batch'); p.add_argument('--queue',required=True); p.add_argument('--out',required=True); p.add_argument('--min-batch',type=int,default=10); p.add_argument('--limit',type=int); p.set_defaults(cmd='prep')
+ p=sub.add_parser('anchor-pending'); p.add_argument('--queue',required=True); p.add_argument('--registry-program'); p.add_argument('--batch-json'); p.add_argument('--min-batch',type=int,default=10); p.add_argument('--limit',type=int); p.add_argument('--execute'); p.set_defaults(cmd='anchor')
+ a=ap.parse_args(); rec=load(a.queue); rec=rec[:a.limit] if getattr(a,'limit',None) else rec
+ if a.cmd=='list': print(json.dumps({'count':len(rec),'records':rec},indent=2)); return
+ if len(rec)<getattr(a,'min_batch',10): print(json.dumps({'ok':False,'error':f'need at least {a.min_batch} records','count':len(rec)},indent=2)); sys.exit(2)
+ out=getattr(a,'out',None) or getattr(a,'batch_json',None) or tempfile.mktemp(prefix='whistleblower-batch-',suffix='.json')
+ pathlib.Path(out).write_text(json.dumps({'records':[{'cid':r['cid'],'metadata_hash':r['metadata_hash']} for r in rec]},indent=2))
+ print(json.dumps({'ok':True,'count':len(rec),'out':out},indent=2))
+ if a.cmd=='anchor' and a.execute:
+  env=os.environ.copy(); env['BATCH_JSON']=out; env['REGISTRY_PROGRAM']=a.registry_program or ''; sys.exit(subprocess.call(a.execute,shell=True,env=env))
+if __name__=='__main__': main()

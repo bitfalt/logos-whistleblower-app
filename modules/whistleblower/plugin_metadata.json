@@ -1,0 +1,14 @@
+{
+  "IID": "org.logos.WhistleblowerInterface",
+  "name": "whistleblower",
+  "version": "0.1.0",
+  "type": "core",
+  "main": "whistleblower_plugin",
+  "dependencies": [
+    "storage_module",
+    "delivery_module"
+  ],
+  "category": "security",
+  "author": "bitfalt",
+  "description": "Whistleblower core module"
+}

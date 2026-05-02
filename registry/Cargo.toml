@@ -1,0 +1,4 @@
+[workspace]
+members = ["methods", "examples"]
+exclude = ["methods/guest", "whistleblower_registry"]
+resolver = "2"

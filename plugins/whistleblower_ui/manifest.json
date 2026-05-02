@@ -1,0 +1,15 @@
+{
+  "author": "bitfalt",
+  "category": "security",
+  "dependencies": [
+    "whistleblower"
+  ],
+  "description": "Whistleblower UI",
+  "icon": "qml/icons/whistleblower.png",
+  "main": {},
+  "manifestVersion": "0.2.0",
+  "name": "whistleblower_ui",
+  "type": "ui_qml",
+  "version": "0.1.0",
+  "view": "qml/Main.qml"
+}
