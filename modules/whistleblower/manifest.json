@@ -1,0 +1,20 @@
+{
+  "author": "bitfalt",
+  "category": "security",
+  "dependencies": [
+    "storage_module",
+    "delivery_module"
+  ],
+  "description": "Whistleblower core module",
+  "icon": "",
+  "main": {
+    "linux-amd64": "whistleblower_plugin.so",
+    "linux-amd64-dev": "whistleblower_plugin.so",
+    "linux-x86_64-dev": "whistleblower_plugin.so",
+    "darwin-arm64": "whistleblower_plugin.dylib"
+  },
+  "manifestVersion": "0.2.0",
+  "name": "whistleblower",
+  "type": "core",
+  "version": "0.1.0"
+}

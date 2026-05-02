@@ -1,0 +1,17 @@
+[package]
+name = "whistleblower_registry-examples"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "generate_idl"
+path = "src/bin/generate_idl.rs"
+
+[[bin]]
+name = "whistleblower_registry_cli"
+path = "src/bin/whistleblower_registry_cli.rs"
+
+[dependencies]
+spel-framework = { git = "https://github.com/logos-co/spel.git", rev = "refs/heads/main" }
+spel = { git = "https://github.com/logos-co/spel.git", rev = "refs/heads/main" }
+tokio = { version = "1.28.2", features = ["net", "rt-multi-thread", "sync", "macros"] }

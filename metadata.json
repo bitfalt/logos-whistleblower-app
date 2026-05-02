@@ -1,0 +1,19 @@
+{
+  "name": "whistleblower",
+  "version": "0.1.0",
+  "description": "Censorship-resistant document upload and indexing module",
+  "author": "bitfalt",
+  "type": "core",
+  "main": "whistleblower_plugin",
+  "dependencies": [
+    "storage_module",
+    "delivery_module"
+  ],
+  "category": "security",
+  "capabilities": [
+    "storage",
+    "delivery",
+    "indexing"
+  ],
+  "icon": ""
+}

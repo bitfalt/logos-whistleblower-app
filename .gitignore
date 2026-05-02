@@ -1,0 +1,9 @@
+build/
+target/
+**/target/
+__pycache__/
+*.pyc
+.DS_Store
+.scaffold/
+*.lgx
+registry/whistleblower_registry-idl.json
